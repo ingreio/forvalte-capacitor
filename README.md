@@ -1,4 +1,4 @@
-# @forvalte/capacitor
+# @ingreio/forvalte-capacitor
 
 Forvalte for Capacitor 6 and 7 apps. The app hands over an offering and a seat count; the plugin buys it
 with StoreKit 2 on iOS, Google Play Billing on Android, or Stripe Checkout on the web, and Forvalte verifies it.
@@ -6,13 +6,13 @@ with StoreKit 2 on iOS, Google Play Billing on Android, or Stripe Checkout on th
 ## Install
 
 ```sh
-npm install github:ingreio/forvalte-capacitor#v0.1.0
+npm install github:ingreio/forvalte-capacitor#v0.1.1
 ```
 
-Registry publish pending: npm `@forvalte/capacitor`.
+v0.1.1 is published on GitHub and the command above is verified. Package registry (npm `@ingreio/forvalte-capacitor`): not available yet.
 
 ```ts
-import { createForvalte } from "@forvalte/capacitor";
+import { createForvalte } from "@ingreio/forvalte-capacitor";
 
 const forvalte = createForvalte({
   baseUrl: "https://api.forvalte.com",

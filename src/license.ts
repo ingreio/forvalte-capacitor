@@ -1,4 +1,4 @@
-/** Offline verification of Forvalte license tokens (Ed25519 JWS) with WebCrypto. Same rules as @forvalte/sdk. */
+/** Offline verification of Forvalte license tokens (Ed25519 JWS) with WebCrypto. Same rules as @ingreio/forvalte. */
 import type { LicenseClaims, PublicKeyEntry } from "./definitions.js";
 
 export class LicenseError extends Error {
