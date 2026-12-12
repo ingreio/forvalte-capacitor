@@ -1,6 +1,6 @@
 {
   "name": "@ingreio/forvalte-capacitor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publishConfig": { "access": "public" },
   "description": "Forvalte Capacitor plugin: StoreKit 2 (iOS), Google Play Billing (Android) and Stripe checkout (web), verified by the Forvalte API.",
   "type": "module",

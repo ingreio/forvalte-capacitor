@@ -103,6 +103,13 @@ export interface ForvaltePlugin {
     }>;
     getEntitlement(): Promise<Entitlement>;
     manageSubscriptions(): Promise<void>;
+    /** Registers the configured customer's name and email (omitted keeps, "" clears). Never grants access. */
+    identify(req?: {
+        name?: string;
+        email?: string;
+    }): Promise<{
+        id: string;
+    }>;
     /** Offline Ed25519 check. `keys` default to the app's published license keys (one network call). */
     verifyLicense(req: {
         license: string;

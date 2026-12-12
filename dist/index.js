@@ -41,6 +41,7 @@ export function createForvalte(o) {
         async getSupport() { return native ? native.getSupport() : { provider: "stripe" }; },
         async getOfferings() { return (await call("GET", "/v1/offerings")).offerings; },
         getEntitlement: () => call("GET", `${customer}/entitlement`),
+        identify: (req = {}) => call("PUT", customer, { name: req.name, email: req.email }),
         manageSubscriptions: () => (native ? native.manageSubscriptions() : webPortal(o, call, customer)),
         async buy(req) {
             if (!native)

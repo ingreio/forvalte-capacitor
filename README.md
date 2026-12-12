@@ -56,9 +56,13 @@ so tests and web builds run without it.
 ## Development
 
 ```sh
-npm install
-npm test
+mise exec -- npm --prefix sdk/capacitor install
+mise exec -- npm --prefix sdk/capacitor test
 ```
 
 The tests are offline: a mock native bridge and a mock `fetch`. They do not compile or run the Swift and
 Kotlin plugins, and they are not store sandbox evidence.
+
+## Identify
+
+`await forvalte.identify({ name, email })` registers the configured `customerId` (omitted fields are kept, `""` clears). Call it at signup or login; it never grants access.
