@@ -1,0 +1,49 @@
+{
+  "name": "@forvalte/capacitor",
+  "version": "0.1.0",
+  "description": "Forvalte Capacitor plugin: StoreKit 2 (iOS), Google Play Billing (Android) and Stripe checkout (web), verified by the Forvalte API.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/ingreio/forvalte-capacitor.git" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "ios/Plugin",
+    "android/src/main",
+    "android/build.gradle",
+    "ForvalteCapacitor.podspec"
+  ],
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=6.0.0 <8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@capacitor/core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
