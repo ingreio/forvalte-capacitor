@@ -3,19 +3,18 @@
 Forvalte for Capacitor 6 and 7 apps. The app hands over an offering and a seat count; the plugin buys it
 with StoreKit 2 on iOS, Google Play Billing on Android, or Stripe Checkout on the web, and Forvalte verifies it.
 
-## Install from GitHub
+## Install from npm
 
 ```sh
-npm install github:ingreio/forvalte-capacitor#v1.0.0
+npm install @ingreio/forvalte-capacitor
 ```
-
 
 ```ts
 import { createForvalte } from "@ingreio/forvalte-capacitor";
 
 const forvalte = createForvalte({
   baseUrl: "https://api.forvalte.com",
-  apiKey: "pk_live_…",          // the app's publishable key
+  apiKey: "fvt_pub_live_…",          // the app's publishable key
   userToken: await signedInUserToken(),
   customerId: workspaceId,
 });
