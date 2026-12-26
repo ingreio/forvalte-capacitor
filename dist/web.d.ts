@@ -15,12 +15,12 @@ export type Api = <T>(method: string, path: string, body?: unknown, o?: {
     key?: string;
 }) => Promise<T>;
 export declare function api(o: ForvalteOptions): Api;
-/** Web fallback for `buy`: a Stripe or PayPal Checkout session for the offering and seat count. */
+/** Web fallback for `buy`: a Stripe, PayPal, Polar, Paddle or Square Checkout session for the offering and seat count. */
 export declare function webCheckout(o: ForvalteOptions, call: Api, path: string, req: {
     offeringId: string;
     seats?: number;
     email?: string;
-    provider?: "stripe" | "paypal";
+    provider?: "stripe" | "paypal" | "polar" | "paddle" | "square";
 }): Promise<FlowOutcome>;
 /** Web fallback for `manageSubscriptions`: the Stripe customer portal. */
 export declare function webPortal(o: ForvalteOptions, call: Api, path: string): Promise<void>;

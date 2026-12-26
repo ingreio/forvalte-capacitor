@@ -44,7 +44,7 @@ export interface FlowOutcome {
 export interface ForvaltePlugin {
   getSupport(): Promise<{ provider: "apple" | "google" | "stripe" }>;
   getOfferings(): Promise<Offering[]>;
-  buy(req: { offeringId: string; seats?: number; email?: string; provider?: "stripe" | "paypal" }): Promise<FlowOutcome>;
+  buy(req: { offeringId: string; seats?: number; email?: string; provider?: "stripe" | "paypal" | "polar" | "paddle" | "square" }): Promise<FlowOutcome>;
   restore(): Promise<{ results: FlowOutcome[]; entitlement?: Entitlement; error?: string }>;
   getEntitlement(): Promise<Entitlement>;
   manageSubscriptions(): Promise<void>;

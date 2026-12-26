@@ -94,7 +94,7 @@ export interface ForvaltePlugin {
         offeringId: string;
         seats?: number;
         email?: string;
-        provider?: "stripe" | "paypal";
+        provider?: "stripe" | "paypal" | "polar" | "paddle" | "square";
     }): Promise<FlowOutcome>;
     restore(): Promise<{
         results: FlowOutcome[];

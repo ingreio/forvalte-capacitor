@@ -51,7 +51,7 @@ export function api(o) {
     };
 }
 const open = (o, url) => (o.openUrl ?? ((u) => globalThis.location.assign(u)))(url);
-/** Web fallback for `buy`: a Stripe or PayPal Checkout session for the offering and seat count. */
+/** Web fallback for `buy`: a Stripe, PayPal, Polar, Paddle or Square Checkout session for the offering and seat count. */
 export async function webCheckout(o, call, path, req) {
     const link = await call("POST", `${path}/checkout`, { offeringId: req.offeringId, quantity: req.seats, email: req.email, provider: req.provider }, { key: crypto.randomUUID() });
     open(o, link.url);

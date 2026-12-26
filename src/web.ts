@@ -40,8 +40,8 @@ export function api(o: ForvalteOptions): Api {
 
 const open = (o: ForvalteOptions, url: string) => (o.openUrl ?? ((u: string) => globalThis.location.assign(u)))(url);
 
-/** Web fallback for `buy`: a Stripe or PayPal Checkout session for the offering and seat count. */
-export async function webCheckout(o: ForvalteOptions, call: Api, path: string, req: { offeringId: string; seats?: number; email?: string; provider?: "stripe" | "paypal" }): Promise<FlowOutcome> {
+/** Web fallback for `buy`: a Stripe, PayPal, Polar, Paddle or Square Checkout session for the offering and seat count. */
+export async function webCheckout(o: ForvalteOptions, call: Api, path: string, req: { offeringId: string; seats?: number; email?: string; provider?: "stripe" | "paypal" | "polar" | "paddle" | "square" }): Promise<FlowOutcome> {
   const link = await call<{ url: string }>("POST", `${path}/checkout`, { offeringId: req.offeringId, quantity: req.seats, email: req.email, provider: req.provider }, { key: crypto.randomUUID() });
   open(o, link.url);
   return { outcome: "checkout_opened" };

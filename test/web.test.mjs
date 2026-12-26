@@ -10,6 +10,19 @@ const setup = (routes) => {
   return { f, calls, opened };
 };
 
+test("web fallback sends polar and paddle providers", async () => {
+  const { f, calls } = setup(() => ({ status: 200, body: { provider: "polar", url: "https://checkout.test/p" } }));
+  await f.buy({ offeringId: "hosted_monthly", provider: "polar" });
+  await f.buy({ offeringId: "hosted_monthly", provider: "paddle" });
+  assert.deepEqual(calls.map((c) => c.body.provider), ["polar", "paddle"]);
+});
+
+test("web fallback sends the square provider", async () => {
+  const { f, calls } = setup(() => ({ status: 200, body: { provider: "square", url: "https://checkout.test/q" } }));
+  await f.buy({ offeringId: "hosted_monthly", provider: "square" });
+  assert.deepEqual(calls.map((c) => c.body.provider), ["square"]);
+});
+
 test("web fallback reports stripe and opens checkout for the offering and seats", async () => {
   const { f, calls, opened } = setup(() => ({ status: 200, body: { provider: "stripe", url: "https://checkout.test/s" } }));
   assert.deepEqual(await f.getSupport(), { provider: "stripe" });
