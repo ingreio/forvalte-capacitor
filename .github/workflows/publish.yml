@@ -1,0 +1,36 @@
+name: Publish @ingreio/forvalte-capacitor to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Git ref (tag or branch) to publish (defaults to current ref)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'ingreio/forvalte-capacitor'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install, build, and test
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - name: Publish to npm
+        run: npm publish --provenance --access public
